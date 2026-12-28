@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>챙겨다옹 개인정보처리방침</title>
-<meta name="description" content="챙겨다옹(고양이 알람, 일정, 수면 위젯)의 개인정보처리방침입니다. 기기 안에만 저장되는 정보, 권한 17개, 날씨 조회(MET Norway)와 Google AdMob 하단 배너 광고 및 광고 ID 안내입니다.">
+<meta name="description" content="챙겨다옹(고양이 알람, 일정, 수면 위젯)의 개인정보처리방침입니다. 기기 안에만 저장되는 정보, 권한 17개, 날씨 조회(MET Norway), Google AdMob 하단 배너 광고와 광고 ID, 집사 근무표 가져오기와 ML Kit 글자 인식, 국외 이전 안내입니다.">
 <style>
   :root {
     --bg: #FAF3E3;
@@ -95,6 +95,7 @@
   .box p { margin: 4px 0; }
   .table-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 14px; }
   table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14.5px; }
+  table.wide { min-width: 720px; }
   th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { background: var(--sage-pale); color: var(--sage-dark); font-weight: 700; white-space: nowrap; }
   tr:last-child td { border-bottom: 0; }
@@ -129,43 +130,86 @@
   <header class="hero">
     <span class="badge">챙겨다옹 개인정보처리방침</span>
     <h1>챙겨다옹 개인정보처리방침</h1>
-    <p class="meta">시행일 2026년 12월 25일 / 버전 1.1 / 앱 버전 1.6.0 (<code>com.chaengyeodaong.app</code>) 기준</p>
-    <p class="lead">챙겨다옹(이하 "앱")은 이용자의 개인정보를 소중히 생각합니다. 이 방침은 앱이 어떤 정보를 기기에만 두는지, 어떤 권한을 왜 쓰는지, 인터넷을 어디에만 쓰는지를 투명하게 알려 드립니다.</p>
+    <p class="meta">시행일 2026년 12월 28일 / 버전 1.2 / 앱 버전 1.7.7 (<code>com.chaengyeodaong.app</code>) 기준</p>
+    <p class="lead">챙겨다옹(이하 "앱")은 이용자의 개인정보를 소중히 생각합니다. 이 방침은 앱을 운영하는 푸룡스튜디오가 앱에서 어떤 정보를 기기에만 두는지, 어떤 권한을 왜 쓰는지, 인터넷 통신과 국외 이전을 어디까지 하는지 투명하게 알려 드리는 문서입니다.</p>
   </header>
 
   <nav class="toc" aria-label="목차">
     <strong>목차</strong>
     <ol>
       <li><a href="#s1">한눈에 보기</a></li>
-      <li><a href="#s2">기기 안에만 저장되는 정보</a></li>
-      <li><a href="#s3">권한 17개와 쓰임새</a></li>
-      <li><a href="#s4">인터넷 통신 — 날씨 조회와 Google AdMob 광고</a></li>
-      <li><a href="#s5">Google AdMob 광고 및 광고 ID 안내</a></li>
-      <li><a href="#s6">보관 기간과 파기</a></li>
-      <li><a href="#s7">이용자의 권리</a></li>
-      <li><a href="#s8">아동의 개인정보</a></li>
-      <li><a href="#s9">안전성 조치</a></li>
-      <li><a href="#s10">방침의 변경</a></li>
-      <li><a href="#s11">문의</a></li>
-      <li><a href="#s12">부록: 오픈소스와 라이선스</a></li>
+      <li><a href="#s2">처리하는 정보와 목적</a></li>
+      <li><a href="#s3">기기 안에만 저장되는 정보</a></li>
+      <li><a href="#s4">권한 17개와 쓰임새</a></li>
+      <li><a href="#s5">인터넷 통신 — 날씨, 배너 광고, 글자 읽기 모듈</a></li>
+      <li><a href="#s6">집사 근무표 가져오기와 글자 읽기</a></li>
+      <li><a href="#s7">Google AdMob 광고와 광고 ID</a></li>
+      <li><a href="#s8">국외 이전</a></li>
+      <li><a href="#s9">보관 기간과 파기</a></li>
+      <li><a href="#s10">이용자의 권리와 행사 방법</a></li>
+      <li><a href="#s11">개인정보 보호책임자</a></li>
+      <li><a href="#s12">아동의 개인정보</a></li>
+      <li><a href="#s13">안전성 확보 조치</a></li>
+      <li><a href="#s14">방침의 변경과 이전 버전</a></li>
+      <li><a href="#s15">문의</a></li>
+      <li><a href="#s16">부록: 오픈소스와 라이선스</a></li>
     </ol>
   </nav>
 
   <section class="card" id="s1">
     <h2><span class="num">1</span>한눈에 보기</h2>
     <ul>
-      <li>회원가입이 없고, 계정도 없습니다.</li>
-      <li>개발자 서버를 운영하지 않으며, 이름, 전화번호, 이메일, 주소, 연락처, 사진 같은 개인정보를 수집하지 않습니다.</li>
-      <li>무료로 제공하기 위해 메인 화면(알람·일정·설정 탭) 아래에만 Google AdMob 하단 배너 광고 1개를 붙입니다. 알람 울림 화면, 취침 알림, 첫 실행 온보딩, 홈 화면 위젯에는 광고가 없습니다.</li>
-      <li>Google AdMob 이 광고 ID(AD_ID), 기기·앱 기본 정보, 대략적 위치(IP 기반), 광고 노출·클릭 상호작용 정보를 처리합니다. 자세한 내용은 5항에 있습니다.</li>
-      <li>기기 위치(GPS) 권한을 요청하지 않습니다.</li>
-      <li>인터넷 권한은 날씨 조회(<code>api.met.no</code>)와 Google AdMob 배너 광고 로드에만 사용합니다.</li>
-      <li>알람, 일정, 기상 기록, 녹음 파일은 모두 기기 안에만 저장됩니다. 앱을 삭제하면 함께 사라집니다.</li>
+      <li>운영 주체는 <strong>푸룡스튜디오</strong>(개인 개발자)입니다. 회원가입이 없고 계정도 없으며, 개발자 서버를 운영하지 않습니다.</li>
+      <li>이름, 전화번호, 이메일, 주소, 연락처, 사진 같은 개인정보를 개발자가 직접 수집하지 않습니다.</li>
+      <li>무료로 제공하기 위해 메인 화면(알람·일정·설정 탭) 아래에만 Google AdMob 하단 배너 광고 1개를 붙입니다. 알람이 울리는 화면, 취침 알림 화면, 첫 실행 온보딩, 홈 화면 위젯에는 광고가 없습니다.</li>
+      <li>Google AdMob이 광고 ID(AD_ID), 앱 세트 ID, 기기·앱 기본 정보, 대략적 위치(IP 기반), 광고 노출·클릭 상호작용 정보, 진단 정보(앱 실행 시간·멈춤 빈도·에너지 사용량·크래시 로그)를 처리합니다. 자세한 내용은 7항에 있습니다.</li>
+      <li>집사 근무표 가져오기에서 이미지·PDF의 글자를 읽을 때 Google Play 서비스의 ML Kit 한국어 글자 인식(16.0.2)을 씁니다. 이 모듈은 처음 이미지·PDF를 고를 때만 내려받고, 사진·PDF 내용과 인식 결과는 기기 밖으로 보내지 않습니다. 다만 ML Kit이 기기 정보·식별자·처리 시간·입출력 크기·오류 코드 같은 성능·이용 지표를 Google LLC로 전송합니다. 자세한 내용은 6항에 있습니다.</li>
+      <li>기기 위치(GPS) 권한을 요청하지 않으며, 앱이 직접 위치 정보를 수집하지 않습니다. 광고 SDK가 접속 IP로 대략적 지역을 추정하는 것은 8항에 따로 적었습니다.</li>
+      <li>인터넷 권한은 날씨 조회(<code>api.met.no</code>), Google AdMob 배너 광고 로드, Google Play 서비스의 한국어 글자 인식 모듈 첫 준비와 이용 지표 전송에만 씁니다.</li>
+      <li>알람, 일정, 기상 기록, 녹음 파일, 집사 근무표에서 읽은 근무 일정은 모두 기기 안에만 저장됩니다. 앱을 삭제하면 함께 사라집니다.</li>
+      <li>국외 이전은 MET Norway(노르웨이), Google LLC(미국, AdMob), Google LLC(미국, ML Kit) 세 곳으로만 이뤄집니다(8항).</li>
     </ul>
   </section>
 
   <section class="card" id="s2">
-    <h2><span class="num">2</span>기기 안에만 저장되는 정보</h2>
+    <h2><span class="num">2</span>처리하는 정보와 목적</h2>
+    <p>개인정보 보호법 제30조와 같은 법 시행령 제31조에 따라, 앱이 처리하는 개인정보의 항목, 목적, 보유·이용 기간을 한 표에 정리했습니다.</p>
+    <div class="table-wrap">
+      <table class="wide">
+        <thead><tr><th>구분</th><th>처리하는 항목</th><th>처리 목적</th><th>보유·이용 기간</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>이용자 기기 안<br>(외부 전송 없음)</td>
+            <td>알람 설정, 할 일과 일정, 기상 기록, 주간 편지, 퀴즈 학습 기록, 애칭과 설정, 직접 녹음한 기상 보이스, 내 폰에서 고른 알람음, 날씨 캐시, 공유용 편지 이미지, 집사 근무표에서 반영한 본인 근무 일정과 알람, 모르는 근무 기호 매핑</td>
+            <td>알람·일정·위젯·수면 사운드 등 앱 기능 제공</td>
+            <td>앱을 삭제할 때까지(이용자가 앱 안에서 언제든 삭제)</td>
+          </tr>
+          <tr>
+            <td>MET Norway<br>(날씨 조회)</td>
+            <td>이용자가 고른 시/도의 고정 좌표, User-Agent(앱 이름·버전·문의 이메일), 접속 IP 주소</td>
+            <td>오늘의 날씨 조회</td>
+            <td>개발자 보관 0. MET Norway 정책에 따름</td>
+          </tr>
+          <tr>
+            <td>Google LLC<br>(Google AdMob 배너 광고)</td>
+            <td>광고 ID(AD_ID), 앱 세트 ID, 접속 IP 주소(대략적 위치), 기기·앱 기본 정보, 광고 노출·클릭 상호작용 정보, 진단 정보(앱 실행 시간·멈춤 빈도·에너지 사용량·크래시 로그)</td>
+            <td>하단 배너 광고 제공, 광고 실적 측정, 부정 방지</td>
+            <td>Google 개인정보처리방침에 따름. 개발자 보관 사본 0</td>
+          </tr>
+          <tr>
+            <td>Google LLC — Google Play 서비스<br>(ML Kit 한국어 글자 인식)</td>
+            <td>기기 정보(제조사·모델·OS 버전), 앱 정보(패키지 이름·버전), 식별자(기기 식별자·설치별 식별자), 처리 지연 시간, API 설정(이미지 형식·해상도), 입출력 크기, 이벤트 종류, 오류 코드</td>
+            <td>글자 읽기 모듈 준비, 진단, 이용 통계</td>
+            <td>Google 개인정보처리방침에 따름. 개발자 보관 사본 0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>위 목적 밖으로는 어떤 정보도 쓰지 않습니다. 개발자가 직접 운영하는 분석 도구나 서버는 없습니다.</p>
+  </section>
+
+  <section class="card" id="s3">
+    <h2><span class="num">3</span>기기 안에만 저장되는 정보</h2>
     <p>아래 정보는 앱 내부 저장소(SharedPreferences 및 앱 전용 파일 폴더)에만 저장되고 외부로 전송되지 않습니다. 다른 앱이 읽을 수 없는 앱 전용 영역이며, Android 자동 백업(<code>allowBackup=false</code>)도 꺼져 있어 Google 계정으로 백업되지 않습니다.</p>
     <div class="table-wrap">
       <table>
@@ -181,8 +225,13 @@
           <tr><td>내 폰에서 고른 알람음</td><td>사용자가 기기에서 고른 음악 파일의 앱 내부 사본</td><td>앱 전용 <code>filesDir/custom_alarms/</code></td></tr>
           <tr><td>날씨 캐시</td><td>마지막으로 받은 날씨 응답(3시간 유효)</td><td>앱 내부 SharedPreferences</td></tr>
           <tr><td>공유용 편지 이미지</td><td>사용자가 편지를 공유할 때 만드는 임시 캐시</td><td>앱 전용 <code>cache/letters/</code></td></tr>
+          <tr><td>집사 근무표에서 반영한 근무 일정</td><td>이용자가 <code>[반영]</code>을 누른 본인의 근무 일정과 그 날의 일회성 알람</td><td>앱 내부 SharedPreferences</td></tr>
+          <tr><td>모르는 근무 기호 매핑</td><td>근무표에서 처음 만난 기호에 이용자가 직접 연결한 근무 종류(출근·휴무·건너뛰기)</td><td>앱 내부 SharedPreferences(키 이름 <code>shift_code_map_v175_*</code>)</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="box">
+      <p><strong>집사 근무표 가져오기</strong>: 원본 표 전체, 다른 사람 이름과 다른 줄은 저장하지 않습니다. 이용자가 <code>[반영]</code>을 누른 본인의 근무 일정·알람과, 이용자가 직접 연결한 모르는 기호의 매핑만 기기에 저장합니다. 파일 종류별 처리와 임시 파일 삭제 방법은 6항에 있습니다.</p>
     </div>
     <div class="box">
       <p><strong>기기 캘린더 연동(선택)</strong>: 설정에서 스위치를 직접 켰을 때만 <code>READ_CALENDAR</code> 권한으로 기기 캘린더의 일정을 읽습니다. 읽은 내용은 화면 표시와 위젯 표시에만 쓰고 외부로 보내지 않으며, 앱이 일정을 쓰거나 고치지 않습니다(<code>WRITE_CALENDAR</code> 권한 없음). 스위치는 기본값이 꺼짐입니다.</p>
@@ -190,9 +239,9 @@
     <p>위 정보는 앱 안에서 알람 삭제, 일정 삭제, 직접 녹음 삭제 버튼으로 지울 수 있고, 앱을 삭제하면 모두 삭제됩니다.</p>
   </section>
 
-  <section class="card" id="s3">
-    <h2><span class="num">3</span>앱이 요청하는 권한 17개와 쓰임새</h2>
-    <p><code>aapt2 dump badging</code>으로 <code>chaengyeodaong-v1.6.0.apk</code>에서 확인한 권한 목록입니다. 앱에 직접 적은 권한은 14개이고, 아래 <code>ACCESS_ADSERVICES_*</code> 3개는 Google Mobile Ads SDK 가 함께 합쳐 넣습니다.</p>
+  <section class="card" id="s4">
+    <h2><span class="num">4</span>앱이 요청하는 권한 17개와 쓰임새</h2>
+    <p><code>aapt2 dump badging</code>으로 <code>chaengyeodaong-v1.7.7.apk</code>에서 확인한 권한 목록입니다. 앱에 직접 적은 권한은 14개이고, 아래 <code>ACCESS_ADSERVICES_*</code> 3개는 Google Mobile Ads SDK 가 함께 합쳐 넣습니다.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>권한</th><th>왜 필요한가</th></tr></thead>
@@ -206,7 +255,7 @@
           <tr><td><code>android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td><td>위 서비스가 미디어 재생임을 알림</td></tr>
           <tr><td><code>android.permission.USE_FULL_SCREEN_INTENT</code></td><td>알람이 울릴 때 잠금화면 위에 퀴즈 화면 띄우기</td></tr>
           <tr><td><code>android.permission.POST_NOTIFICATIONS</code></td><td>알람, 취침, 할 일, 날씨 알림 표시</td></tr>
-          <tr><td><code>android.permission.INTERNET</code></td><td>날씨 조회(<code>api.met.no</code>)와 Google AdMob 하단 배너 광고 로드에만 사용</td></tr>
+          <tr><td><code>android.permission.INTERNET</code></td><td>날씨 조회(<code>api.met.no</code>), Google AdMob 하단 배너 광고 로드, Google Play 서비스의 한국어 글자 인식 모듈(ML Kit) 첫 준비와 이용 지표 전송에만 사용</td></tr>
           <tr><td><code>android.permission.RECORD_AUDIO</code></td><td>사용자가 직접 녹음 버튼을 눌렀을 때 기상 보이스 녹음. 녹음 파일은 기기에만 저장</td></tr>
           <tr><td><code>android.permission.READ_CALENDAR</code></td><td>설정에서 연동을 켰을 때만 기기 캘린더를 읽기 전용으로 불러오기</td></tr>
           <tr><td><code>android.permission.ACCESS_NETWORK_STATE</code></td><td>Google AdMob 배너 로드 전에 네트워크 연결 상태 확인</td></tr>
@@ -220,9 +269,9 @@
     <p>요청하지 않는 권한: 위치(<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>), 외부 저장소 읽기/쓰기, 카메라, 연락처, 캘린더 쓰기(<code>WRITE_CALENDAR</code>).</p>
   </section>
 
-  <section class="card" id="s4">
-    <h2><span class="num">4</span>인터넷 통신은 날씨 조회와 Google AdMob 배너 광고뿐입니다</h2>
-    <p>앱은 아래 두 곳을 빼면 네트워크를 쓰지 않습니다. 로그인, 클라우드 동기화, 앱 자체 분석은 하지 않습니다.</p>
+  <section class="card" id="s5">
+    <h2><span class="num">5</span>인터넷 통신은 날씨 조회, Google AdMob 배너 광고, 글자 읽기 모듈 준비 세 곳뿐입니다</h2>
+    <p>앱은 아래 세 곳을 빼면 네트워크를 쓰지 않습니다. 로그인, 클라우드 동기화, 개발자 자체 분석 서버는 없습니다.</p>
     <p><strong>1) 오늘의 날씨 — MET Norway</strong></p>
     <ul>
       <li><strong>서비스</strong>: MET Norway Locationforecast 2.0 compact (노르웨이 기상청, <a href="https://www.met.no" rel="noopener">www.met.no</a>)</li>
@@ -231,87 +280,213 @@
       <li><strong>무엇이 오가나</strong>: 사용자가 고른 시/도의 대표 좌표(예: 서울 37.5665, 126.9780)를 싣습니다. 기기 위치가 아닌, 앱에 고정된 17곳의 좌표입니다. 함께 가는 값은 앱 이름과 버전, 연락 이메일이 담긴 User-Agent, 그리고 통신에 필요한 IP 주소 등 접속 기술 정보입니다. 이름, 계정, 기기 식별자, 주소록, 사진은 보내지 않습니다.</li>
       <li>응답은 기기 안에 3시간만 캐시하고, 오프라인이거나 실패하면 조용히 건너뜁니다.</li>
       <li>날씨 데이터 출처 표기: MET Norway, CC BY 4.0 (앱 안 오픈소스 라이선스 창에도 표기)</li>
-      <li><strong>국외 수신</strong>: 위 날씨 조회 시 좌표와 접속 기술 정보가 노르웨이에 있는 MET Norway 서버로 전송됩니다. 목적은 날씨 조회뿐이며, 앱은 이 응답을 별도 서버에 보관하지 않습니다.</li>
+      <li><strong>국외 수신</strong>: 위 날씨 조회 시 좌표와 접속 기술 정보가 노르웨이에 있는 MET Norway 서버로 전송됩니다. 목적은 날씨 조회뿐이며, 앱은 이 응답을 별도 서버에 보관하지 않습니다. 국외 이전 항목은 8항의 표에 정리했습니다.</li>
     </ul>
     <p><strong>2) 하단 배너 광고 — Google AdMob</strong></p>
     <ul>
       <li><strong>언제</strong>: 앱 메인 화면(알람·일정·설정 탭)을 열 때만 요청합니다. 알람 울림 화면, 취침 알림 화면, 첫 실행 온보딩, 홈 화면 위젯에서는 요청하지 않습니다.</li>
-      <li><strong>무엇이 오가나</strong>: 광고를 요청할 때 Google AdMob 으로 기기·앱 기본 정보, 접속 IP 주소(대략적 위치 추정), 광고 ID가 전송되고, 광고 노출·클릭 상호작용 정보가 Google 에 기록됩니다. 항목별 내용은 5항의 표를 봐 주세요.</li>
+      <li><strong>무엇이 오가나</strong>: 광고를 요청할 때 Google AdMob 으로 기기·앱 기본 정보, 접속 IP 주소(대략적 위치 추정), 광고 ID, 앱 세트 ID가 전송되고, 광고 노출·클릭 상호작용 정보와 진단 정보(앱 실행 시간, 멈춤 빈도, 에너지 사용량, 크래시 로그)가 Google 에 기록됩니다. 항목별 내용은 7항의 표를 봐 주세요.</li>
       <li><strong>실패·오프라인</strong>: 광고를 못 불러오거나 오프라인이면 배너 자리를 숨기고 조용히 지나갑니다. 알람·일정 등 앱 기능에는 영향이 없습니다.</li>
       <li><strong>국외 수신</strong>: 위 광고 요청 시 정보가 Google LLC(미국 등 Google 이 운영하는 서버)로 전송됩니다. 목적은 인앱 하단 배너 광고 제공 및 실적 측정입니다.</li>
     </ul>
+    <p><strong>3) 글자 읽기 모듈 — Google Play 서비스의 ML Kit 한국어 글자 인식</strong></p>
+    <ul>
+      <li><strong>무엇</strong>: 집사 근무표 가져오기에서 이미지와 PDF의 글자를 읽을 때 쓰는 Google ML Kit 한국어 글자 인식 모듈(버전 16.0.2)입니다. 앱 APK에 미리 넣지 않은 동적 모듈이라, 사용자가 근무표 가져오기에서 이미지나 PDF를 처음 고른 순간에만 Google Play 서비스가 기기에 내려받습니다(모듈은 앱이 아니라 Google Play 서비스가 기기에 보관합니다). 앱을 설치할 때 미리 받지 않습니다.</li>
+      <li><strong>사진·PDF 내용</strong>: 글자 인식은 기기 안에서 처리되며, 사진·PDF 내용과 읽은 결과는 기기 밖으로 보내지 않습니다.</li>
+      <li><strong>Google 로 가는 것</strong>: 다만 ML Kit 은 모듈 준비와 이용 과정에서 기기 정보(제조사·모델·OS 버전), 앱 정보(패키지 이름·버전), 식별자(기기 식별자, 설치별 식별자), 처리 지연 시간, API 설정(이미지 형식·해상도), 입출력 크기, 이벤트 종류, 오류 코드 같은 성능·이용 지표를 Google LLC 로 전송합니다.</li>
+      <li><strong>언제</strong>: 이미지·PDF를 처음 골라 모듈을 내려받을 때와 글자를 읽을 때입니다. 엑셀(<code>.xlsx</code>)과 CSV(<code>.csv</code>)는 이 모듈을 쓰지 않고 기기 안에서만 처리합니다.</li>
+      <li><strong>공식 고지</strong>: Google ML Kit 약관(<a href="https://developers.google.com/ml-kit/terms" rel="noopener">developers.google.com/ml-kit/terms</a>)과 ML Kit 데이터 공개 문서(<a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">developers.google.com/ml-kit/android-data-disclosure</a>)에서 확인할 수 있습니다.</li>
+      <li><strong>국외 수신</strong>: 위 지표가 미국 등 Google 이 운영하는 서버(Google LLC)로 전송됩니다. 목적은 글자 읽기 모듈 준비, 진단, 이용 통계입니다.</li>
+    </ul>
   </section>
 
-  <section class="card" id="s5">
-    <h2><span class="num">5</span>Google AdMob 광고 및 광고 ID 안내</h2>
+  <section class="card" id="s6">
+    <h2><span class="num">6</span>집사 근무표 가져오기와 글자 읽기</h2>
+    <p>집사 근무표 가져오기는 이용자가 고른 근무표 파일에서 본인의 근무 일정만 읽어 달력과 알람에 반영하는 기능입니다. 파일 종류별 처리 방법과 저장·파기 방법은 다음과 같습니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>파일 종류</th><th>처리 방법</th><th>임시 파일</th></tr></thead>
+        <tbody>
+          <tr><td>엑셀(<code>.xlsx</code>), CSV(<code>.csv</code>)</td><td>파일 스트림을 메모리로 바로 읽어 기기 안에서 처리합니다.</td><td>만들지 않습니다(0개).</td></tr>
+          <tr><td>PDF(<code>.pdf</code>)</td><td>기기 안의 PDF 렌더러로 최대 3쪽을 그려 글자를 읽습니다.</td><td>앱 내부 <code>cacheDir/shift_tmp_*.pdf</code> 임시 파일을 잠깐 만들고, 성공·실패와 관계없이 <code>finally</code>에서 즉시 <code>delete()</code>합니다.</td></tr>
+          <tr><td>이미지(<code>.jpg</code>, <code>.png</code>, <code>.webp</code> 등)</td><td>긴 변 2,200px 이하로 줄여 글자를 읽습니다.</td><td>임시 파일은 만들지 않고, 인식 직후 비트맵 메모리를 해제(<code>Bitmap.recycle()</code>)합니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>PDF 임시 파일 자동 청소</strong>: 앱을 시작할 때, 파일 선택을 취소했거나 실패했을 때, 처리가 끝났을 때 남아 있는 <code>cacheDir/shift_tmp_*</code> 파일을 모두 지웁니다.</li>
+      <li><strong>글자 인식(ML Kit Korean Text Recognition 16.0.2)</strong>: 사용자가 이미지·PDF를 처음 고를 때 Google Play 서비스가 모델을 기기에 내려받아 기기 안에서 읽습니다. 사진·PDF 내용과 인식 결과는 외부로 보내지 않으며, 성능·이용 지표만 Google LLC 로 전송됩니다(5항·8항).</li>
+      <li><strong>저장하는 것</strong>: 이용자가 <code>[반영]</code>을 누른 본인의 근무 일정과 그 날의 일회성 알람, 그리고 이용자가 직접 연결한 모르는 기호의 매핑(SharedPreferences 키 <code>shift_code_map_v175_*</code>)만 기기에 저장합니다.</li>
+      <li><strong>저장하지 않는 것</strong>: 원본 표 전체, 다른 사람 이름, 다른 줄은 저장하지 않습니다. 다른 사람 이름으로 보이는 한글 2~4자 이름은 기호 매핑에도 저장하지 않고 미리보기에서 건너뜁니다. 고른 원본 파일 이름은 파일 종류를 판별할 때만 쓰고 저장하지 않습니다.</li>
+      <li><strong>오류 안내</strong>: 이미지·PDF 글자 읽기는 Google Play 서비스가 필요하며, 첫 준비에는 인터넷이 필요합니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s7">
+    <h2><span class="num">7</span>Google AdMob 광고 및 광고 ID 안내</h2>
     <p>앱은 무료로 제공하기 위해 <strong>메인 화면(알람·일정·설정 탭) 맨 아래에만</strong> Google AdMob 하단 배너 광고 1개를 붙입니다. 알람이 울리는 화면, 취침 알림 화면, 첫 실행 온보딩, 홈 화면 위젯에는 광고가 없습니다. 배너는 광고가 실제로 로드됐을 때만 나타나고, 오프라인이거나 광고를 못 불러오면 자리를 차지하지 않습니다.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>항목</th><th>내용</th><th>목적</th></tr></thead>
         <tbody>
           <tr><td>광고 ID (<code>AD_ID</code>, <code>com.google.android.gms.permission.AD_ID</code>)</td><td>Android 광고 ID. 사용자가 설정에서 재설정하거나 삭제할 수 있습니다.</td><td>광고 제공과 광고 실적 측정</td></tr>
+          <tr><td>앱 세트 ID</td><td>같은 개발자의 앱을 구분하기 위해 Android 가 발급하는 앱 세트 ID</td><td>광고 제공, 실적 측정, 부정 방지</td></tr>
           <tr><td>기기·앱 기본 정보</td><td>기기 모델, 운영체제 버전, 앱 버전과 언어, 화면 크기 등</td><td>기기에 맞는 광고 표시와 실적 측정</td></tr>
           <tr><td>대략적 위치 (IP 기반)</td><td>GPS 위치 권한이 아닌, 접속 IP 주소에서 추정하는 대략적 지역</td><td>지역에 맞는 광고 표시</td></tr>
           <tr><td>광고 노출·클릭 상호작용 정보</td><td>광고가 보인 횟수, 클릭한 기록 등</td><td>광고 실적 측정</td></tr>
+          <tr><td>진단 정보</td><td>앱 실행 시간, 멈춤 빈도, 에너지 사용량, 크래시 로그 등</td><td>광고 품질과 안정성 진단, 실적 측정</td></tr>
         </tbody>
       </table>
     </div>
     <ul>
-      <li><strong>제3자 처리</strong>: Google LLC (Google AdMob). Google 의 개인정보처리방침은 <a href="https://policies.google.com/privacy" rel="noopener">https://policies.google.com/privacy</a> 에서 볼 수 있습니다.</li>
-      <li><strong>사용자 설정</strong>: Android 설정 → Google → 광고에서 광고 ID를 재설정하거나 삭제할 수 있고, 맞춤형 광고 선택을 해제할 수 있습니다. 기기와 Android 버전에 따라 메뉴 이름과 경로가 조금 다를 수 있습니다.</li>
-      <li><strong>그 밖의 제3자 제공·처리 위탁</strong>: 위 Google AdMob 을 빼면 없습니다. 앱이 직접 운영하는 서버는 없습니다.</li>
-      <li><strong>추적과 분석</strong>: 앱 자체의 이용 통계, 오류 수집(크래시 리포트), 사용 행태 분석은 하지 않습니다. 광고 실적 측정은 위 Google AdMob 이 처리합니다.</li>
+      <li><strong>제3자 처리</strong>: Google LLC (Google AdMob). Google 의 개인정보처리방침은 <a href="https://policies.google.com/privacy" rel="noopener">https://policies.google.com/privacy</a>, AdMob 의 데이터 공개 문서는 <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" rel="noopener">developers.google.com/admob/android/privacy/play-data-disclosure</a> 에서 볼 수 있습니다.</li>
+      <li><strong>자동 수집 장치(광고 ID)의 설치·운영</strong>: 앱에는 광고 ID(AD_ID)를 사용하는 Google AdMob 배너 광고가 들어 있습니다. Android 광고 ID는 사용자가 재설정하거나 삭제하기 전까지 유지되며, 메인 화면을 열어 배너를 요청할 때 Google AdMob 이 이를 처리합니다. 앱에서 쓰는 자동 수집 장치는 이 광고 ID(AD_ID)입니다.</li>
+      <li><strong>거부 방법과 절차</strong>: Android 설정 → Google → 광고에서 광고 ID를 삭제하거나 재설정할 수 있고, 맞춤 광고 선택을 해제할 수 있습니다. 기기와 Android 버전에 따라 메뉴 이름과 경로가 조금 다를 수 있습니다.</li>
+      <li><strong>거부했을 때의 효과</strong>: 맞춤 광고가 줄어들고 이용자와 무관한 비맞춤 광고만 표시될 수 있습니다. 알람·일정·위젯 같은 앱 기능과 무료 이용에는 영향이 없습니다.</li>
+      <li><strong>그 밖의 제3자 제공·처리 위탁</strong>: 위 Google AdMob 과 Google Play 서비스(ML Kit 한국어 글자 인식, 6항) 외에는 없습니다. 앱이 직접 운영하는 서버는 없습니다.</li>
+      <li><strong>추적과 분석</strong>: 개발자가 직접 만든 이용 통계, 오류 수집(크래시 리포트), 사용 행태 분석은 없습니다. 다만 Google Mobile Ads SDK 가 SDK 차원에서 진단 정보(앱 실행 시간, 멈춤 빈도, 에너지 사용량, 크래시 로그)와 앱 세트 ID 를 처리하고, ML Kit 이 글자 인식 성능·이용 지표를 처리합니다.</li>
       <li><strong>쿠키 등 자동 수집 장치</strong>: 앱 화면은 웹뷰나 쿠키를 쓰지 않습니다. 광고 배너 안에서 Google 이 자체 기술을 쓸 수 있습니다.</li>
-      <li><strong>앱에 포함된 외부 라이브러리</strong>: AndroidX AppCompat 와 Google Mobile Ads SDK(Google AdMob 하단 배너 전용)를 씁니다. 그 밖의 광고·추적·분석 SDK와 네이티브 라이브러리(<code>.so</code>)는 들어 있지 않습니다.</li>
-    </ul>
-  </section>
-
-  <section class="card" id="s6">
-    <h2><span class="num">6</span>보관 기간과 파기</h2>
-    <ul>
-      <li>위 2항의 정보는 이용자 기기 안에만 있습니다. 개발자가 따로 보관하는 사본이 없습니다.</li>
-      <li>앱을 삭제하면 기기 안의 모든 정보(알람, 일정, 기록, 녹음, 캐시)가 함께 삭제됩니다.</li>
-      <li>앱 안에서 항목별로 지울 수 있습니다. 녹음한 목소리는 설정의 삭제 버튼으로, 알람과 일정은 목록에서 지울 수 있습니다.</li>
-    </ul>
-  </section>
-
-  <section class="card" id="s7">
-    <h2><span class="num">7</span>이용자의 권리</h2>
-    <ul>
-      <li>개인정보 열람, 정정, 삭제를 개발자에게 요청할 수 있습니다. 다만 앱은 개인정보를 수집하지 않으므로, 기기 안의 정보는 이용자가 앱 안에서 직접 확인하고 지우는 것이 가장 빠릅니다.</li>
-      <li>권한은 Android 설정의 앱 권한 메뉴에서 언제든 끌 수 있습니다. 다만 알림 권한을 끄면 알람 화면이 뜨지 않을 수 있고, 캘린더 권한을 끄면 기기 캘린더 연동이 해제됩니다.</li>
+      <li><strong>앱에 포함된 외부 라이브러리</strong>: AndroidX AppCompat, Google Mobile Ads SDK(Google AdMob 하단 배너 전용), ML Kit 한국어 글자 인식(기기 내장 아님, 동적 모듈), 그리고 이들이 함께 포함하는 Google DataTransport, AndroidX WorkManager, AndroidX Room, AndroidX ProfileInstaller 를 씁니다. 그 밖의 광고·추적·분석 SDK 와 네이티브 라이브러리(<code>.so</code>)는 들어 있지 않습니다.</li>
     </ul>
   </section>
 
   <section class="card" id="s8">
-    <h2><span class="num">8</span>아동의 개인정보</h2>
-    <p>앱은 아동을 대상으로 하지 않으며, 아동의 개인정보를 수집하지 않습니다. 회원가입이 없고, 광고는 Google AdMob 정책에 따라 처리됩니다.</p>
+    <h2><span class="num">8</span>국외 이전</h2>
+    <p>개인정보 보호법 제28조의8 에 따라, 앱이 국외로 이전하는 개인정보의 항목, 국가, 시기·방법, 목적, 보유·이용 기간, 거부 방법·절차·효과, 근거를 아래 표에 정리했습니다.</p>
+    <div class="table-wrap">
+      <table class="wide">
+        <thead><tr><th>구분</th><th>MET Norway<br>(노르웨이 기상청)</th><th>Google LLC<br>(Google AdMob)</th><th>Google LLC<br>(Google Play 서비스 · ML Kit)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>이전받는 자</td>
+            <td>MET Norway (노르웨이 기상청), <a href="https://www.met.no" rel="noopener">www.met.no</a></td>
+            <td>Google LLC (Google AdMob), <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a></td>
+            <td>Google LLC (Google Play 서비스 — ML Kit 한국어 글자 인식), <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a></td>
+          </tr>
+          <tr>
+            <td>이전 국가</td>
+            <td>노르웨이</td>
+            <td>미국 등 Google 이 운영하는 서버가 있는 국가</td>
+            <td>미국 등 Google 이 운영하는 서버가 있는 국가</td>
+          </tr>
+          <tr>
+            <td>이전 항목</td>
+            <td>이용자가 고른 시/도의 고정 좌표, User-Agent(앱 이름·버전·문의 이메일), 접속 IP 주소</td>
+            <td>광고 ID, 앱 세트 ID, 접속 IP 주소(대략적 위치), 기기·앱 기본 정보, 광고 노출·클릭 상호작용 정보, 진단 정보(앱 실행 시간·멈춤 빈도·에너지 사용량·크래시 로그)</td>
+            <td>기기 정보(제조사·모델·OS 버전), 앱 정보(패키지 이름·버전), 식별자(기기 식별자·설치별 식별자), 처리 지연 시간, API 설정(이미지 형식·해상도), 입출력 크기, 이벤트 종류, 오류 코드</td>
+          </tr>
+          <tr>
+            <td>시기·방법</td>
+            <td>앱을 열었을 때 캐시가 3시간 넘었거나 설정에서 지역을 골랐을 때, 기상 퀴즈 완료 10분 뒤 날씨 알림을 만들 때 HTTPS GET</td>
+            <td>메인 화면을 열어 배너 광고를 요청할 때 HTTPS</td>
+            <td>근무표 가져오기에서 이미지·PDF를 처음 골랐을 때 모듈을 내려받고, 글자를 읽을 때 지표를 전송(HTTPS)</td>
+          </tr>
+          <tr>
+            <td>이전 목적</td>
+            <td>오늘의 날씨 조회</td>
+            <td>하단 배너 광고 제공, 광고 실적 측정, 부정 방지</td>
+            <td>글자 읽기 모듈 준비, 진단, 이용 통계</td>
+          </tr>
+          <tr>
+            <td>보유·이용 기간</td>
+            <td>개발자 보관 0. MET Norway 정책에 따름</td>
+            <td>Google 개인정보처리방침에 따름. 개발자 보관 사본 0</td>
+            <td>Google 개인정보처리방침에 따름. 개발자 보관 사본 0</td>
+          </tr>
+          <tr>
+            <td>거부 방법·절차·효과</td>
+            <td>설정에서 날씨 지역을 고르지 않거나(건너뛰기) 날씨를 쓰지 않으면 전송되지 않습니다. 날씨 말풍선만 표시되지 않고 알람·일정 등 나머지 기능은 그대로 쓸 수 있습니다.</td>
+            <td>Android 설정 → Google → 광고에서 광고 ID 삭제·재설정, 맞춤 광고 선택 해제. 맞춤 광고가 줄고 비맞춤 광고만 표시될 수 있으며, 앱 기능과 무료 이용은 그대로입니다.</td>
+            <td>근무표 가져오기에서 이미지·PDF를 쓰지 않으면 전송되지 않습니다(엑셀·CSV는 이 모듈을 쓰지 않음). 이미지·PDF 글자 읽기만 쓸 수 없고 나머지 기능은 그대로입니다.</td>
+          </tr>
+          <tr>
+            <td>국외 이전의 근거</td>
+            <td colspan="3">개인정보 보호법 제28조의8 제1항 제3호 가목(개인정보의 처리를 위탁하거나 보관하기 위하여 국외로 이전하는 경우로서 이 처리방침에 공개한 경우)에 따릅니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>위 국외 이전은 서비스 제공에 꼭 필요한 범위에서만 이뤄집니다. 이전을 거부하시면 해당 기능만 이용할 수 없고 알람·일정 등 나머지 기능은 그대로 이용할 수 있습니다.</li>
+      <li>앱은 위치 권한(GPS)을 쓰지 않으며, 앱이 직접 위치 정보를 수집하지 않습니다. Google Play 데이터 보안에서 말하는 '대략적 위치'는 광고 SDK 가 접속 IP 주소로 추정하는 지역을 뜻하며, 앱이 따로 위치를 묻는 것과 다릅니다.</li>
+      <li>이전에 관한 문의는 11항의 개인정보 보호책임자에게 보내 주세요.</li>
+    </ul>
   </section>
 
   <section class="card" id="s9">
-    <h2><span class="num">9</span>안전성 조치</h2>
+    <h2><span class="num">9</span>보관 기간과 파기</h2>
+    <ul>
+      <li><strong>기기 안 정보(3항)</strong>: 앱을 삭제할 때까지 기기에만 보관합니다. 개발자가 따로 보관하는 사본은 없습니다.</li>
+      <li><strong>파기 절차와 방법</strong>: ① 이용자가 앱 안에서 알람·일정 삭제, 직접 녹음 삭제, 근무표 일정·기호 매핑 삭제로 직접 지웁니다. ② 앱을 삭제하면 SharedPreferences, 앱 전용 파일(<code>filesDir</code>), 캐시가 함께 삭제됩니다. ③ 근무표 PDF 임시 파일(<code>cacheDir/shift_tmp_*.pdf</code>)은 처리가 끝나는 즉시(<code>finally</code>), 앱을 시작할 때, 파일 선택을 취소했거나 실패했을 때 자동으로 삭제됩니다. ④ 한 번 지운 정보는 되살릴 수 없습니다.</li>
+      <li><strong>외부로 전송된 정보(5·7·8항)</strong>: 개발자는 보관하지 않으며, MET Norway 와 Google LLC 의 보유·이용 기간은 각 사업자의 정책을 따릅니다.</li>
+      <li>앱은 법령에 따라 따로 보관해야 하는 개인정보를 처리하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s10">
+    <h2><span class="num">10</span>이용자의 권리와 행사 방법</h2>
+    <ul>
+      <li>이용자는 언제든지 개인정보의 열람, 정정, 삭제, 처리 정지를 요청할 수 있고, 법정대리인도 대리해 요청할 수 있습니다. 요청은 11항의 개인정보 보호책임자 이메일(<a href="mailto:chaengyeodaong@gmail.com">chaengyeodaong@gmail.com</a>)로 보내 주세요.</li>
+      <li>요청을 받으면 본인 확인 뒤 지체 없이 조치하고 결과를 알려 드립니다. 다만 앱은 개인정보를 개발자 서버에 보관하지 않으므로, 기기 안의 정보는 이용자가 앱 안에서 직접 확인하고 지우는 것이 가장 빠릅니다.</li>
+      <li>권한은 Android 설정의 앱 권한 메뉴에서 언제든 끌 수 있습니다. 알림 권한을 끄면 알람 화면이 뜨지 않을 수 있고, 캘린더 권한을 끄면 기기 캘린더 연동이 해제되며, 마이크 권한을 끄면 직접 녹음을 쓸 수 없습니다.</li>
+      <li>광고 ID 의 삭제·재설정과 맞춤 광고 해제 방법은 7항에 있습니다.</li>
+      <li>개인정보 침해에 대한 피해 구제는 개인정보침해 신고센터(<a href="https://privacy.kisa.or.kr" rel="noopener">privacy.kisa.or.kr</a>, 국번 없이 118), 개인정보 분쟁조정위원회(<a href="https://www.kopico.go.kr" rel="noopener">www.kopico.go.kr</a>, 1833-6972), 대검찰청(<a href="https://www.spo.go.kr" rel="noopener">www.spo.go.kr</a>, 1301), 경찰청(<a href="https://ecrm.cyber.go.kr" rel="noopener">ecrm.cyber.go.kr</a>, 182)에 요청할 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s11">
+    <h2><span class="num">11</span>개인정보 보호책임자</h2>
+    <p>앱을 운영하고 개인정보 처리를 총괄하는 개인정보 보호책임자는 다음과 같습니다.</p>
+    <div class="box">
+      <p><strong>운영 주체</strong>: 푸룡스튜디오 (개인 개발자)</p>
+      <p><strong>개인정보 보호책임자</strong>: 푸룡스튜디오 개인정보 보호 담당</p>
+      <p><strong>연락처</strong>: <a href="mailto:chaengyeodaong@gmail.com">chaengyeodaong@gmail.com</a></p>
+    </div>
+    <p>개인정보 처리에 관한 문의, 불만 처리, 권리 행사 요청, 피해 구제 요청은 위 연락처로 보내 주시면 확인 후 지체 없이 답변하고 필요한 조치를 하겠습니다.</p>
+  </section>
+
+  <section class="card" id="s12">
+    <h2><span class="num">12</span>아동의 개인정보</h2>
+    <p>앱은 만 14세 미만 아동을 대상으로 하지 않으며, 만 14세 미만 아동의 개인정보를 법정대리인의 동의 없이 처리하지 않습니다. 회원가입이 없고 이름·연락처 같은 개인정보를 받지 않으며, 광고는 Google AdMob 정책에 따라 처리됩니다. 만 14세 미만 아동의 정보가 법정대리인 동의 없이 처리된 사실이 확인되면 지체 없이 삭제합니다.</p>
+  </section>
+
+  <section class="card" id="s13">
+    <h2><span class="num">13</span>안전성 확보 조치</h2>
     <ul>
       <li>앱 내부 저장소만 사용하고 외부 저장소에 쓰지 않습니다.</li>
       <li>모든 통신은 HTTPS만 쓰며, 평문 HTTP를 막아 두었습니다(<code>usesCleartextTraffic=false</code>).</li>
       <li>Android 자동 백업을 꺼 두어(<code>allowBackup=false</code>) 기기 밖으로 데이터가 복사되지 않습니다.</li>
       <li>편지를 이미지로 공유할 때만 앱 전용 캐시 폴더의 파일을 FileProvider로 잠시 공개하며, 그 밖의 파일은 공개되지 않습니다.</li>
+      <li>앱은 기능에 꼭 필요한 권한만 요청하며, 위치·카메라·연락처·외부 저장소 권한을 요청하지 않습니다.</li>
+      <li>근무표 PDF 임시 파일은 처리 직후 삭제하고, 비트맵 메모리는 인식 직후 해제합니다.</li>
+      <li>국외 이전은 8항에 적은 수신자 세 곳에 한정하고, 그 밖의 제3자에게 제공하지 않습니다.</li>
     </ul>
   </section>
 
-  <section class="card" id="s10">
-    <h2><span class="num">10</span>방침의 변경</h2>
+  <section class="card" id="s14">
+    <h2><span class="num">14</span>방침의 변경과 이전 버전</h2>
     <ul>
       <li>이 방침이 바뀌면 이 페이지에 시행일과 버전을 올려 게시합니다.</li>
-      <li>수집 항목이나 외부 통신이 늘어나는 변경(예: 2026년 12월 25일 Google AdMob 하단 배너 도입, 유료 꾸미기 팩의 계정 연동)이 생기면, 앱 업데이트 전에 이 방침을 먼저 고치고 스토어 등록 정보의 데이터 안전 항목도 함께 맞춥니다.</li>
+      <li>수집 항목이나 외부 통신, 국외 이전이 늘어나는 변경이 생기면 앱 업데이트 전에 이 방침을 먼저 고치고, 스토어 등록 정보의 데이터 안전 항목도 함께 맞춥니다.</li>
     </ul>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>버전</th><th>시행일</th><th>바뀐 내용</th></tr></thead>
+        <tbody>
+          <tr><td>1.2 (현재)</td><td>2026-12-28</td><td>ML Kit 한국어 글자 인식 모듈과 집사 근무표 가져오기의 처리·파기 방법 추가, 국외 이전 표(수신자 3곳) 상세화, 개인정보 보호책임자 명시, 자동 수집 장치(광고 ID) 설치·운영·거부 방법 명시, AdMob 진단 정보·앱 세트 ID 와 외부 라이브러리 목록 보완, 만 14세 미만 아동 문구 명확화.</td></tr>
+          <tr><td>1.1</td><td>2026-12-25</td><td>Google AdMob 하단 배너 광고 도입에 따라 광고 ID(AD_ID), 제3자 처리, 권한 17개 안내 추가.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>이전 버전(v1.1, 2026년 12월 25일 시행)은 GitHub 저장소의 커밋 기록(<a href="https://github.com/moonpurine/chaengyeodaong-privacy/commits/main" rel="noopener">github.com/moonpurine/chaengyeodaong-privacy/commits/main</a>)에서 확인할 수 있습니다.</p>
   </section>
 
-  <section class="contact" id="s11">
-    <h2 style="color:#fff;margin-top:0;"><span class="num" style="background:#fff;color:#5F7A6B;">11</span>문의</h2>
-    <p style="margin-bottom:0;">개인정보 처리에 관한 문의는 아래로 보내 주세요.<br>이메일: <a href="mailto:chaengyeodaong@gmail.com">chaengyeodaong@gmail.com</a></p>
+  <section class="contact" id="s15">
+    <h2 style="color:#fff;margin-top:0;"><span class="num" style="background:#fff;color:#5F7A6B;">15</span>문의</h2>
+    <p style="margin-bottom:0;">개인정보 처리에 관한 문의는 아래로 보내 주세요.<br>개인정보 보호책임자: 푸룡스튜디오 개인정보 보호 담당<br>이메일: <a href="mailto:chaengyeodaong@gmail.com">chaengyeodaong@gmail.com</a></p>
   </section>
 
-  <section class="card" id="s12" style="margin-top:18px;">
+  <section class="card" id="s16" style="margin-top:18px;">
     <h2><span class="num">+</span>부록. 오픈소스와 라이선스</h2>
     <ul>
       <li>글꼴: 주아(Jua), 고운돋움(Gowun Dodum), 나눔스퀘어라운드(Nanum Square Round), 개구(Gaegu)는 SIL Open Font License 1.1에 따라 사용하며, 라이선스 전문은 앱 안 설정의 오픈소스 라이선스 창에서 볼 수 있습니다.</li>
@@ -319,11 +494,13 @@
       <li>날씨 데이터: MET Norway, CC BY 4.0</li>
       <li>그 밖의 알람음, 보이스, 수면 사운드는 자체 제작했거나 퍼블릭 도메인 자료입니다.</li>
       <li>광고: Google Mobile Ads SDK (Google AdMob, 하단 배너 전용) — Google LLC, <a href="https://policies.google.com/privacy" rel="noopener">https://policies.google.com/privacy</a></li>
+      <li>글자 인식: ML Kit Korean Text Recognition — Google LLC, ML Kit 약관 <a href="https://developers.google.com/ml-kit/terms" rel="noopener">developers.google.com/ml-kit/terms</a></li>
+      <li>오픈소스 라이브러리: AndroidX AppCompat, AndroidX WorkManager, AndroidX Room, AndroidX ProfileInstaller 는 Apache License 2.0 을 따르며, Google Mobile Ads SDK·ML Kit·Google DataTransport 는 Google LLC 의 라이선스(Apache License 2.0, Google APIs Terms of Service)를 따릅니다.</li>
     </ul>
   </section>
 
   <footer>
-    챙겨다옹 개인정보처리방침 / 시행일 2026년 12월 25일 / 버전 1.1
+    챙겨다옹 개인정보처리방침 / 시행일 2026년 12월 28일 / 버전 1.2
   </footer>
 </div>
 </body>
